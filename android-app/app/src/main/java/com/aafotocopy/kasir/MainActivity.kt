@@ -108,6 +108,16 @@ class MainActivity : AppCompatActivity() {
         }
 
         webView.webChromeClient = object : WebChromeClient() {
+            override fun onConsoleMessage(consoleMessage: ConsoleMessage?): Boolean {
+                val msg = consoleMessage?.message() ?: return super.onConsoleMessage(consoleMessage)
+                if (consoleMessage.messageLevel() == ConsoleMessage.MessageLevel.ERROR) {
+                    runOnUiThread {
+                        Toast.makeText(this@MainActivity, "JS Error: $msg", Toast.LENGTH_LONG).show()
+                    }
+                }
+                return super.onConsoleMessage(consoleMessage)
+            }
+
             override fun onPermissionRequest(request: PermissionRequest?) {
                 request?.grant(request.resources)
             }
