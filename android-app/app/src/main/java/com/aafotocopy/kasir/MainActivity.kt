@@ -11,6 +11,7 @@ import android.os.Bundle
 import android.print.PrintAttributes
 import android.print.PrintManager
 import android.speech.RecognizerIntent
+import android.view.ViewGroup
 import android.webkit.*
 import android.widget.EditText
 import android.widget.Toast
@@ -65,10 +66,21 @@ class MainActivity : AppCompatActivity() {
 
         requestAppPermissions()
 
+        val matchParent = ViewGroup.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.MATCH_PARENT
+        )
+
         swipeRefresh = SwipeRefreshLayout(this).apply {
             setColorSchemeColors(0xFFFF6B00.toInt())
+            layoutParams = matchParent
         }
-        webView = WebView(this)
+        webView = WebView(this).apply {
+            layoutParams = ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        }
         swipeRefresh.addView(webView)
         setContentView(swipeRefresh)
 
