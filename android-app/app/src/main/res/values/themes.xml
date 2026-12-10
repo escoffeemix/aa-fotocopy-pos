@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.AAFotocopy" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:statusBarColor">#FF6B00</item>
+        <item name="android:navigationBarColor">#F2F2F7</item>
+    </style>
+</resources>
